@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Title | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #fff;
+      --meta-color: #888;
+      --border-color: #eee;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", "serif", "Hiragino Mincho ProN", "serif";
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; font-family: sans-serif; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; font-family: sans-serif; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Article Layout */
+    .article-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .article-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .article-category {
+      display: inline-block;
+      color: var(--primary-color);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+      font-family: sans-serif;
+    }
+
+    .article-title {
+      font-size: 36px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 25px;
+    }
+
+    .article-meta {
+      color: var(--meta-color);
+      font-size: 14px;
+      font-family: sans-serif;
+    }
+
+    .eyecatch-image {
+      width: 100%;
+      height: auto;
+      margin-bottom: 50px;
+      border-radius: 4px;
+    }
+
+    /* Article Content Body */
+    .article-body {
+      font-size: 18px;
+      color: #444;
+    }
+
+    .article-body p {
+      margin-bottom: 30px;
+    }
+
+    .article-body h2 {
+      font-family: sans-serif;
+      font-size: 26px;
+      margin: 60px 0 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .article-body blockquote {
+      margin: 40px 0;
+      padding: 20px 40px;
+      border-left: 4px solid var(--primary-color);
+      background: #f9f9f9;
+      font-style: italic;
+      color: #555;
+    }
+
+    /* Share Buttons */
+    .article-share {
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: sans-serif;
+    }
+
+    .share-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #999;
+    }
+
+    .share-list {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .share-link {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      color: #666;
+    }
+
+    .share-link:hover {
+      background: var(--primary-color);
+      color: #fff;
+      border-color: var(--primary-color);
+    }
+
+    /* Back Button Integration */
+    .back-nav {
+      margin-top: 40px;
+      padding-top: 20px;
+      font-family: sans-serif;
+    }
+
+    .back-link {
+      font-size: 14px;
+      font-weight: bold;
+      color: #666;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+
+    .back-link i {
+      margin-right: 10px;
+    }
+
+    .back-link:hover {
+      color: var(--primary-color);
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+      font-family: sans-serif;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .article-title { font-size: 28px; }
+      .article-body { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item active"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <article class="article-container">
+    <header class="article-header">
+      <span class="article-category">DIPLOMACY & CULTURE</span>
+      <h2 class="article-title">The Future of Cultural Diplomacy in a Digital Era</h2>
+      <div class="article-meta">
+        <time datetime="2026-02-02">February 2, 2026</time>
+        <span class="separator">|</span>
+        <span>By Pietro Sebastiani</span>
+      </div>
+    </header>
+
+    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80" alt="Diplomacy Image" class="eyecatch-image">
+
+    <div class="article-body">
+      <p>
+        In the rapidly evolving landscape of international relations, the concept of "Soft Power" has taken on a new dimension. While traditional diplomacy relies on official channels and state-to-state interactions, cultural diplomacy opens doors through shared values, art, and heritage.
+      </p>
+
+      <p>
+        Digitalization has democratized access to culture, allowing nations to share their identity with a global audience instantaneously. However, this shift also brings challenges. How do we maintain authenticity in a world of algorithmic curation?
+      </p>
+
+      <blockquote>
+        "Culture is not just a collection of artifacts; it is the living breath of a nation's identity and its most enduring bridge to the world."
+      </blockquote>
+
+      <h2>Building Bridges Across Borders</h2>
+      <p>
+        For decades, the Mediterranean has been a crossroads of civilizations. Today, as we face global challenges like climate change and social inequality, the lessons from our shared history are more relevant than ever. Collaboration through educational exchange and artistic partnership is not a luxury—it is a strategic necessity.
+      </p>
+      
+      <p>
+        The future of diplomacy will not be written in closed rooms alone, but in the collaborative spaces of our universities, museums, and digital platforms. It is through these channels that we can foster mutual respect and understanding.
+      </p>
+    </div>
+
+    <div class="article-share">
+      <span class="share-label">SHARE THIS ARTICLE:</span>
+      <ul class="share-list">
+        <li><a href="#" class="share-link"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="#" class="share-link"><i class="fab fa-x-twitter"></i></a></li>
+        <li><a href="#" class="share-link"><i class="fab fa-linkedin-in"></i></a></li>
+        <li><a href="#" class="share-link"><i class="far fa-envelope"></i></a></li>
+      </ul>
+    </div>
+
+    <!-- 前のページに戻るナビゲーションを追加 -->
+    <nav class="back-nav">
+      <a href="ARTICLES.html" class="back-link">
+        <i class="fas fa-chevron-left"></i> BACK TO ARTICLES
+      </a>
+    </nav>
+  </article>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+          
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+            <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

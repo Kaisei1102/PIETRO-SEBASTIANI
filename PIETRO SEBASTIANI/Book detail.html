@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Title | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #fcfcfc;
+      --meta-color: #888;
+      --border-color: #eee;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", "serif", "Hiragino Mincho ProN", "serif";
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; font-family: sans-serif; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; font-family: sans-serif; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Book Layout */
+    .book-container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 50px;
+    }
+
+    /* Left Side: Book Cover */
+    .book-cover-area {
+      position: sticky;
+      top: 40px;
+    }
+
+    .book-cover {
+      width: 100%;
+      height: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border-radius: 4px;
+      margin-bottom: 30px;
+    }
+
+    .buy-button {
+      display: block;
+      background: var(--primary-color);
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-family: sans-serif;
+      font-weight: bold;
+      border-radius: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .buy-button:hover {
+      background: #d35400;
+    }
+
+    /* Right Side: Content */
+    .book-details {
+      background: #fff;
+      padding: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    .book-header {
+      margin-bottom: 40px;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 20px;
+    }
+
+    .book-category {
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--primary-color);
+      letter-spacing: 0.2em;
+    }
+
+    .book-title {
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 1.2;
+      margin: 10px 0;
+    }
+
+    .book-author {
+      font-size: 18px;
+      color: var(--meta-color);
+    }
+
+    .book-description h3 {
+      font-family: sans-serif;
+      font-size: 18px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary-color);
+      padding-left: 15px;
+    }
+
+    .book-description p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .book-info-list {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px dashed #ddd;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .info-label {
+      width: 120px;
+      color: #999;
+      font-weight: bold;
+    }
+
+    .info-value {
+      color: #444;
+    }
+
+    /* Back Button Integration */
+    .back-nav {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      font-family: sans-serif;
+    }
+
+    .back-link {
+      font-size: 14px;
+      font-weight: bold;
+      color: #666;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+
+    .back-link i {
+      margin-right: 10px;
+    }
+
+    .back-link:hover {
+      color: var(--primary-color);
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+      font-family: sans-serif;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 850px) {
+      .book-container {
+        grid-template-columns: 1fr;
+      }
+      .book-cover-area {
+        position: static;
+        max-width: 300px;
+        margin: 0 auto 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item active"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="book-container">
+    <aside class="book-cover-area">
+      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="Book Cover" class="book-cover">
+      <a href="Book detail.html" class="buy-button">PURCHASE NOW</a>
+    </aside>
+
+    <section class="book-details">
+      <header class="book-header">
+        <span class="book-category">HISTORY & DIPLOMACY</span>
+        <h2 class="book-title">Bridges of the Mediterranean: A Diplomatic Journey</h2>
+        <p class="book-author">By Pietro Sebastiani</p>
+      </header>
+
+      <div class="book-description">
+        <h3>About the Book</h3>
+        <p>
+          "Bridges of the Mediterranean" explores the intricate web of cultural and political relations that have shaped the Mediterranean basin over the last century. Drawing from years of personal experience in the field of diplomacy, Pietro Sebastiani offers a unique perspective on how heritage acts as a silent yet powerful mediator between nations.
+        </p>
+        <p>
+          Through a series of essays and historical analyses, the book delves into the "Soft Power" strategies of Mediterranean countries, arguing that cultural exchange is the most resilient foundation for regional stability and economic prosperity.
+        </p>
+        <p>
+          Whether discussing the preservation of ancient sites or the digital transformation of cultural assets, Sebastiani invites readers to rethink our shared history not as a series of conflicts, but as a continuous dialogue.
+        </p>
+      </div>
+
+      <div class="book-info-list">
+        <div class="info-row">
+          <div class="info-label">Publisher</div>
+          <div class="info-value">Diplomatic Press International</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Published</div>
+          <div class="info-value">October 2025</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Language</div>
+          <div class="info-value">English / Italian</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Pages</div>
+          <div class="info-value">342 pages</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">ISBN-13</div>
+          <div class="info-value">978-3-16-148410-0</div>
+        </div>
+      </div>
+
+      <!-- 前のページに戻るナビゲーションを追加 -->
+      <nav class="back-nav">
+        <a href="BOOKS.html" class="back-link">
+          <i class="fas fa-chevron-left"></i> BACK TO BOOKS
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+        
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+            <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+          <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

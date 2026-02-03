@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARTICLES | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* プレビュー用に主要なスタイルのみ抽出・補完しています */
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --border-color: #e1e8e5;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Main Content */
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: 0.2em;
+    }
+
+    .article-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .article-item {
+      display: flex;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .article-item:hover { transform: translateY(-5px); }
+
+    .article-img {
+      width: 35%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .article-info {
+      padding: 30px;
+      width: 65%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .date { font-size: 12px; color: #999; margin-bottom: 10px; }
+    .title { font-size: 20px; margin-bottom: 15px; font-weight: bold; }
+    .excerpt { font-size: 14px; color: #666; margin-bottom: 20px; }
+    .read-more { font-size: 13px; font-weight: bold; color: var(--primary-color); }
+
+    /* Pagination */
+    .pagination {
+      margin-top: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-num {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .page-num.active {
+      background: var(--primary-color);
+      color: #fff;
+      border-color: var(--primary-color);
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .article-item { flex-direction: column; }
+      .article-img, .article-info { width: 100%; }
+      .article-img { height: 200px; }
+      .pagination { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item active"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">LATEST ARTICLES</h2>
+    
+    <div class="article-list">
+      <!-- 記事10件 -->
+      <a href="article.html" class="article-item">
+        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80" alt="" class="article-img">
+        <div class="article-info">
+          <span class="date">2026.02.02</span>
+          <h3 class="title">Perspectives on the LUMSA University Africa Center</h3>
+          <p class="excerpt">An in-depth look at the foundational goals and future aspirations of the center in Rome...</p>
+          <span class="read-more">READ MORE →</span>
+        </div>
+      </a>
+
+      <!-- ダミー記事の複製（合計10件想定） -->
+      <a href="#" class="article-item">
+        <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=600&q=80" alt="" class="article-img">
+        <div class="article-info">
+          <span class="date">2026.01.28</span>
+          <h3 class="title">The Evolving Landscape of Modern Diplomacy</h3>
+          <p class="excerpt">How digital communication and non-state actors are reshaping international relations in the 21st century...</p>
+          <span class="read-more">READ MORE →</span>
+        </div>
+      </a>
+
+      <!-- 以下、記事を10個まで並べるイメージで構成 -->
+      <a href="#" class="article-item">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="" class="article-img">
+        <div class="article-info"><span class="date">2026.01.15</span><h3 class="title">Leadership in Times of Global Crisis</h3><p class="excerpt">Key qualities required for leaders to navigate uncertainty...</p><span class="read-more">READ MORE →</span></div>
+      </a>
+      
+      <!-- 追加記事サンプル -->
+      <a href="#" class="article-item">
+        <img src="https://images.unsplash.com/photo-1454165833767-02a698d48767?auto=format&fit=crop&w=600&q=80" alt="" class="article-img">
+        <div class="article-info"><span class="date">2026.01.02</span><h3 class="title">Economic Partnerships: Europe and Africa</h3><p class="excerpt">Exploring untapped potential for collaborative growth...</p><span class="read-more">READ MORE →</span></div>
+      </a>
+    </div>
+
+    <!-- ページ番号（1-10） -->
+    <nav class="pagination">
+      <a href="ARTICLES.html" class="page-num ">1</a>
+      <a href="ARTICLES 2.html" class="page-num active">2</a>
+      <a href="ARTICLES 2.html" class="page-num">3</a>
+      <a href="ARTICLES 2.html" class="page-num">4</a>
+      <a href="#" class="page-num">5</a>
+      <a href="#" class="page-num">6</a>
+      <a href="#" class="page-num">7</a>
+      <a href="#" class="page-num">8</a>
+      <a href="#" class="page-num">9</a>
+      <a href="#" class="page-num">10</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+          
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+            <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

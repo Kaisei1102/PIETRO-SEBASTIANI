@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PODCAST | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --border-color: #e1e8e5;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Main Content */
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: 0.2em;
+    }
+
+    .podcast-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .podcast-item {
+      display: flex;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .podcast-item:hover {
+      transform: translateX(10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .podcast-visual {
+      width: 100px;
+      height: 100px;
+      background: #222;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+      font-size: 40px;
+    }
+
+    .podcast-info {
+      padding: 0 30px;
+      flex-grow: 1;
+    }
+
+    .episode-meta {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 5px;
+      display: flex;
+      gap: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .episode-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--text-color);
+    }
+
+    .episode-excerpt {
+      font-size: 14px;
+      color: #666;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .play-button {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-color);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .podcast-item:hover .play-button {
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .podcast-item { padding: 15px; }
+      .podcast-visual { width: 70px; height: 70px; font-size: 28px; }
+      .podcast-info { padding: 0 15px; }
+      .episode-title { font-size: 16px; }
+      .play-button { width: 40px; height: 40px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item active"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">PODCAST</h2>
+    
+    <div class="podcast-list">
+      <!-- Episode 1 -->
+      <a href="podcast detail.html" class="podcast-item">
+        <div class="podcast-visual">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <div class="podcast-info">
+          <div class="episode-meta">
+            <span class="date">Feb 2, 2026</span>
+            <span class="duration">45:20 MIN</span>
+          </div>
+          <h3 class="episode-title">EP 01: The Future of European Diplomacy</h3>
+          <p class="episode-excerpt">Discussing the changing roles of ambassadors in an increasingly digital and interconnected world.</p>
+        </div>
+        <div class="play-button">
+          <i class="fas fa-play"></i>
+        </div>
+      </a>
+
+      <!-- Episode 2 -->
+      <a href="podcast detail.html" class="podcast-item">
+        <div class="podcast-visual">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <div class="podcast-info">
+          <div class="episode-meta">
+            <span class="date">Jan 25, 2026</span>
+            <span class="duration">38:15 MIN</span>
+          </div>
+          <h3 class="episode-title">EP 02: Africa's Economic Rise</h3>
+          <p class="episode-excerpt">Exploring the new trade corridors between the African continent and Mediterranean partners.</p>
+        </div>
+        <div class="play-button">
+          <i class="fas fa-play"></i>
+        </div>
+      </a>
+
+      <!-- Episode 3 -->
+      <a href="podcast detail.html" class="podcast-item">
+        <div class="podcast-visual">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <div class="podcast-info">
+          <div class="episode-meta">
+            <span class="date">Jan 10, 2026</span>
+            <span class="duration">52:40 MIN</span>
+          </div>
+          <h3 class="episode-title">EP 03: Cultural Heritage as Soft Power</h3>
+          <p class="episode-excerpt">How art, music, and history shape the political influence of nations on the global stage.</p>
+        </div>
+        <div class="play-button">
+          <i class="fas fa-play"></i>
+        </div>
+      </a>
+
+      <!-- Episode 4 -->
+      <a href="podcast detail.html" class="podcast-item">
+        <div class="podcast-visual">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <div class="podcast-info">
+          <div class="episode-meta">
+            <span class="date">Dec 20, 2025</span>
+            <span class="duration">32:10 MIN</span>
+          </div>
+          <h3 class="episode-title">EP 04: The Role of Universities in Peace</h3>
+          <p class="episode-excerpt">Reflections on how academic institutions like LUMSA foster dialogue among diverse cultures.</p>
+        </div>
+        <div class="play-button">
+          <i class="fas fa-play"></i>
+        </div>
+      </a>
+
+      <!-- Episode 5 -->
+      <a href="podcast detail.html" class="podcast-item">
+        <div class="podcast-visual">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <div class="podcast-info">
+          <div class="episode-meta">
+            <span class="date">Dec 05, 2025</span>
+            <span class="duration">41:55 MIN</span>
+          </div>
+          <h3 class="episode-title">EP 05: Life Behind the Embassy Walls</h3>
+          <p class="episode-excerpt">A personal look at the challenges and rewards of a lifelong career in the foreign service.</p>
+        </div>
+        <div class="play-button">
+          <i class="fas fa-play"></i>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+          
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+          <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+          <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

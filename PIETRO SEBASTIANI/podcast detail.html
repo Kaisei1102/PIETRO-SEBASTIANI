@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PODCAST | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #fcfcfc;
+      --meta-color: #888;
+      --border-color: #eee;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", "serif", "Hiragino Mincho ProN", "serif";
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; font-family: sans-serif; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; font-family: sans-serif; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Podcast Layout */
+    .podcast-container {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .podcast-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .podcast-category {
+      display: inline-block;
+      color: var(--primary-color);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+      font-family: sans-serif;
+    }
+
+    .podcast-title {
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .podcast-meta {
+      color: var(--meta-color);
+      font-size: 14px;
+      font-family: sans-serif;
+    }
+
+    /* Player Area */
+    .player-section {
+      background: #fff;
+      padding: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    /* Content Area */
+    .podcast-content h3 {
+      font-family: sans-serif;
+      font-size: 22px;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .podcast-content p {
+      margin-bottom: 25px;
+      color: #444;
+      font-size: 17px;
+    }
+
+    .podcast-content ul {
+      margin-bottom: 30px;
+      padding-left: 20px;
+    }
+
+    .podcast-content li {
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    /* Back Button */
+    .back-nav {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-color);
+      font-family: sans-serif;
+    }
+
+    .back-link {
+      font-size: 14px;
+      font-weight: bold;
+      color: #666;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+
+    .back-link i {
+      margin-right: 10px;
+    }
+
+    .back-link:hover {
+      color: var(--primary-color);
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+      font-family: sans-serif;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .podcast-title { font-size: 26px; }
+      .player-section { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item active"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHES.html">SPEECHES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="podcast-container">
+    <header class="podcast-header">
+      <span class="podcast-category">EPISODE #42</span>
+      <h2 class="podcast-title">The Role of the Holy See in Modern Global Diplomacy</h2>
+      <div class="podcast-meta">
+        <span><i class="far fa-calendar-alt"></i> January 15, 2026</span>
+        <span style="margin: 0 15px;">|</span>
+        <span><i class="far fa-clock"></i> 45 min</span>
+      </div>
+    </header>
+
+    <section class="player-section">
+      <div style="font-family: sans-serif; font-size: 12px; color: var(--primary-color); font-weight: bold; margin-bottom: 10px; letter-spacing: 0.1em;">LISTEN TO THIS EPISODE</div>
+      <audio controls class="audio-player">
+        <source src="audio-file.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+
+    <section class="podcast-content">
+      <h3>Episode Summary</h3>
+      <p>
+        In this episode, we dive deep into the unique diplomatic position of the Holy See. Beyond its religious significance, the Vatican plays a crucial role as a neutral mediator in international conflicts and a vocal advocate for human rights and environmental protection.
+      </p>
+      
+      <h3>Key Topics Discussed</h3>
+      <ul>
+        <li>The historical evolution of Vatican diplomacy.</li>
+        <li>The concept of "Moral Power" in international relations.</li>
+        <li>Case studies: Mediation in Latin America and the Mediterranean.</li>
+        <li>The influence of Pope Francis on global climate policy (Laudato si').</li>
+      </ul>
+
+      <p>
+        Joining us today is a special guest who has spent over two decades navigating the intersection of faith and international politics. We explore how "Soft Power" is redefined when it originates from a sovereign entity without a traditional military or economic lever.
+      </p>
+    </section>
+
+    <nav class="back-nav">
+      <a href="PODCAST.html" class="back-link">
+        <i class="fas fa-chevron-left"></i> BACK TO PODCAST LIST
+      </a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+          
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+            <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

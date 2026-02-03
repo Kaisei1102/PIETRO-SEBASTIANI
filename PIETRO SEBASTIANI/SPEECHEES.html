@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPEECHES | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --border-color: #e1e8e5;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Main Content */
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: 0.2em;
+    }
+
+    .speech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .speech-item {
+      display: flex;
+      background: #fff;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      transition: all 0.3s ease;
+      border-left: 4px solid #ddd;
+    }
+
+    .speech-item:hover {
+      border-left-color: var(--primary-color);
+      transform: translateX(5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .speech-icon {
+      font-size: 30px;
+      color: #ccc;
+      margin-right: 30px;
+      width: 40px;
+      text-align: center;
+      padding-top: 5px;
+    }
+
+    .speech-item:hover .speech-icon {
+      color: var(--primary-color);
+    }
+
+    .speech-info {
+      flex-grow: 1;
+    }
+
+    .speech-meta {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .speech-meta i {
+      margin-right: 5px;
+    }
+
+    .speech-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--text-color);
+    }
+
+    .speech-excerpt {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .view-transcript {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .view-transcript i {
+      margin-left: 8px;
+      font-size: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .speech-item { flex-direction: column; }
+      .speech-icon { margin-bottom: 15px; margin-right: 0; text-align: left; }
+      .speech-meta { flex-direction: column; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item active"><a href="SPEECHEES.html">SPEECHES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">SPEECHES</h2>
+    
+    <div class="speech-list">
+      <!-- Speech 1 -->
+      <a href="Transcript.html" class="speech-item">
+        <div class="speech-icon"><i class="fas fa-podium"></i></div>
+        <div class="speech-info">
+          <div class="speech-meta">
+            <span><i class="far fa-calendar-alt"></i> February 2, 2026</span>
+            <span><i class="fas fa-map-marker-alt"></i> Rome, Italy</span>
+          </div>
+          <h3 class="speech-title">Opening Keynote: LUMSA Africa Center Inauguration</h3>
+          <p class="speech-excerpt">"Our mission is to build bridges of knowledge and cooperation that span the Mediterranean..."</p>
+          <span class="view-transcript">READ TRANSCRIPT <i class="fas fa-chevron-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Speech 2 -->
+      <a href="Transcript.html" class="speech-item">
+        <div class="speech-icon"><i class="fas fa-university"></i></div>
+        <div class="speech-info">
+          <div class="speech-meta">
+            <span><i class="far fa-calendar-alt"></i> January 12, 2026</span>
+            <span><i class="fas fa-map-marker-alt"></i> Brussels, Belgium</span>
+          </div>
+          <h3 class="speech-title">European Parliament: Ethics in Global Diplomacy</h3>
+          <p class="speech-excerpt">A discourse on the fundamental values that must guide modern international relations in an era of rapid change.</p>
+          <span class="view-transcript">READ TRANSCRIPT <i class="fas fa-chevron-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Speech 3 -->
+      <a href="Transcript.html" class="speech-item">
+        <div class="speech-icon"><i class="fas fa-globe-americas"></i></div>
+        <div class="speech-info">
+          <div class="speech-meta">
+            <span><i class="far fa-calendar-alt"></i> December 15, 2025</span>
+            <span><i class="fas fa-map-marker-alt"></i> United Nations HQ, NY</span>
+          </div>
+          <h3 class="speech-title">UN Summit on Sustainable Development Goals</h3>
+          <p class="speech-excerpt">Addressing the intersection of cultural heritage preservation and economic growth in developing nations.</p>
+          <span class="view-transcript">READ TRANSCRIPT <i class="fas fa-chevron-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Speech 4 -->
+      <a href="Transcript.html" class="speech-item">
+        <div class="speech-icon"><i class="fas fa-landmark"></i></div>
+        <div class="speech-info">
+          <div class="speech-meta">
+            <span><i class="far fa-calendar-alt"></i> November 10, 2025</span>
+            <span><i class="fas fa-map-marker-alt"></i> Florence, Italy</span>
+          </div>
+          <h3 class="speech-title">The Renaissance of Soft Power</h3>
+          <p class="speech-excerpt">How Italy's cultural legacy continues to be its most effective instrument of influence in the 21st century.</p>
+          <span class="view-transcript">READ TRANSCRIPT <i class="fas fa-chevron-right"></i></span>
+        </div>
+      </a>
+
+      <!-- Speech 5 -->
+      <a href="Transcript.html" class="speech-item">
+        <div class="speech-icon"><i class="fas fa-users"></i></div>
+        <div class="speech-info">
+          <div class="speech-meta">
+            <span><i class="far fa-calendar-alt"></i> October 22, 2025</span>
+            <span><i class="fas fa-map-marker-alt"></i> Paris, France</span>
+          </div>
+          <h3 class="speech-title">UNESCO: Dialogue Between Civilizations</h3>
+          <p class="speech-excerpt">Emphasizing the role of education and inter-cultural exchange as the foundation for lasting world peace.</p>
+          <span class="view-transcript">READ TRANSCRIPT <i class="fas fa-chevron-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+         
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+          <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+          <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

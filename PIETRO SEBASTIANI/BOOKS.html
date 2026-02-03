@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOOKS | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --border-color: #e1e8e5;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Main Content */
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: 0.2em;
+    }
+
+    .book-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .book-item {
+      display: flex;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .book-item:hover { transform: translateY(-5px); }
+
+    .book-img-wrapper {
+      width: 30%;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .book-img {
+      width: 100%;
+      max-width: 180px;
+      height: 260px;
+      object-fit: cover;
+      box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .book-info {
+      padding: 40px;
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .publisher { font-size: 12px; color: #999; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .book-title { font-size: 22px; margin-bottom: 15px; font-weight: bold; line-height: 1.3; }
+    .book-excerpt { font-size: 15px; color: #666; margin-bottom: 25px; }
+    .view-details { font-size: 13px; font-weight: bold; color: var(--primary-color); border: 1px solid var(--primary-color); padding: 8px 20px; align-self: flex-start; border-radius: 4px; transition: all 0.3s; }
+    .view-details:hover { background: var(--primary-color); color: #fff; }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .book-item { flex-direction: column; }
+      .book-img-wrapper, .book-info { width: 100%; }
+      .book-img-wrapper { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item active"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">BOOKS</h2>
+    
+    <div class="book-list">
+      <!-- Book 1 -->
+      <a href="Book detail.html" class="book-item">
+        <div class="book-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt="Book 1" class="book-img">
+        </div>
+        <div class="book-info">
+          <span class="publisher">Published by Mondadori</span>
+          <h3 class="book-title">Diplomacy in the Digital Age</h3>
+          <p class="book-excerpt">An exploration of how technology has fundamentally changed international relations and the daily life of a diplomat.</p>
+          <span class="view-details">VIEW DETAILS</span>
+        </div>
+      </a>
+
+      <!-- Book 2 -->
+      <a href="Book detail.html" class="book-item">
+        <div class="book-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Book 2" class="book-img">
+        </div>
+        <div class="book-info">
+          <span class="publisher">Published by Laterza</span>
+          <h3 class="book-title">Africa and Europe: A Shared Future</h3>
+          <p class="book-excerpt">The definitive guide to the historical and future economic partnerships between these two interconnected continents.</p>
+          <span class="view-details">VIEW DETAILS</span>
+        </div>
+      </a>
+
+      <!-- Book 3 -->
+      <a href="Book detail.html" class="book-item">
+        <div class="book-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80" alt="Book 3" class="book-img">
+        </div>
+        <div class="book-info">
+          <span class="publisher">Published by Feltrinelli</span>
+          <h3 class="book-title">The Art of Mediation</h3>
+          <p class="book-excerpt">Insights from decades of experience in high-stakes negotiations and resolving international conflicts.</p>
+          <span class="view-details">VIEW DETAILS</span>
+        </div>
+      </a>
+
+      <!-- Book 4 -->
+      <a href="Book detail.html" class="book-item">
+        <div class="book-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt="Book 4" class="book-img">
+        </div>
+        <div class="book-info">
+          <span class="publisher">Published by Oxford University Press</span>
+          <h3 class="book-title">Cultural Heritage and Soft Power</h3>
+          <p class="book-excerpt">How Italy's vast cultural and artistic history serves as its most potent diplomatic tool.</p>
+          <span class="view-details">VIEW DETAILS</span>
+        </div>
+      </a>
+
+      <!-- Book 5 -->
+      <a href="Book detail.html" class="book-item">
+        <div class="book-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=400&q=80" alt="Book 5" class="book-img">
+        </div>
+        <div class="book-info">
+          <span class="publisher">Published by Rizzoli</span>
+          <h3 class="book-title">Memoirs of an Ambassador</h3>
+          <p class="book-excerpt">A personal journey through the capitals of the world, reflecting on a life dedicated to foreign service.</p>
+          <span class="view-details">VIEW DETAILS</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+        
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+          <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+          <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTACT | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #fcfcfc;
+      --border-color: #eee;
+      --input-bg: #fff;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", "serif", "Hiragino Mincho ProN", "serif";
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; font-family: sans-serif; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; font-family: sans-serif; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Contact Form Layout */
+    .contact-container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .contact-title {
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+    }
+
+    .contact-lead {
+      color: #666;
+      font-size: 15px;
+    }
+
+    /* Form Styles */
+    .contact-form {
+      background: #fff;
+      padding: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #555;
+      letter-spacing: 0.05em;
+    }
+
+    .form-label span {
+      color: var(--primary-color);
+      margin-left: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: var(--input-bg);
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      background: var(--primary-color);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: sans-serif;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: #d35400;
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+      font-family: sans-serif;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 600px) {
+      .contact-form { padding: 25px; }
+      .contact-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHES.html">SPEECHES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact-container">
+    <header class="contact-header">
+      <h2 class="contact-title">CONTACT</h2>
+      <p class="contact-lead">For inquiries, please use the form below to get in touch with us.</p>
+    </header>
+
+    <section class="contact-form-area">
+      <form action="#" method="post" class="contact-form">
+        <div class="form-group">
+          <label class="form-label" for="name">NAME<span>*</span></label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">EMAIL ADDRESS<span>*</span></label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="email@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="subject">SUBJECT</label>
+          <input type="text" id="subject" name="subject" class="form-control" placeholder="Topic of inquiry">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">MESSAGE<span>*</span></label>
+          <textarea id="message" name="message" class="form-control" placeholder="How can we help you?" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">SEND MESSAGE</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+       
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+            <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

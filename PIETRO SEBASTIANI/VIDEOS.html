@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIDEOS | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --border-color: #e1e8e5;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Main Content */
+    .container {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: 0.2em;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+      gap: 40px;
+    }
+
+    .video-item {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .video-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    .video-thumbnail {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: #000;
+    }
+
+    .video-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .video-item:hover .video-thumbnail img {
+      opacity: 1;
+    }
+
+    .play-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(230, 126, 34, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      transition: all 0.3s;
+    }
+
+    .video-item:hover .play-overlay {
+      background: var(--primary-color);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .video-content {
+      padding: 25px;
+    }
+
+    .video-meta {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .video-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .video-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .video-grid { grid-template-columns: 1fr; }
+      .video-thumbnail { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item active"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 class="page-title">VIDEOS</h2>
+    
+    <div class="video-grid">
+      <!-- Video 1 -->
+      <a href="#" class="video-item">
+        <div class="video-thumbnail">
+          <img src="https://images.unsplash.com/photo-1492691523567-30730044dfef?auto=format&fit=crop&w=800&q=80" alt="Video 1">
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-content">
+          <div class="video-meta">
+            <span>February 2, 2026</span>
+            <span>12:45</span>
+          </div>
+          <h3 class="video-title">Address at the Italian Ministry of Foreign Affairs</h3>
+          <p class="video-desc">Highlighting the strategic importance of Mediterranean cooperation in the coming decade.</p>
+        </div>
+      </a>
+
+      <!-- Video 2 -->
+      <a href="#" class="video-item">
+        <div class="video-thumbnail">
+          <img src="https://images.unsplash.com/photo-1475721027187-402ad77d1131?auto=format&fit=crop&w=800&q=80" alt="Video 2">
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-content">
+          <div class="video-meta">
+            <span>January 15, 2026</span>
+            <span>08:20</span>
+          </div>
+          <h3 class="video-title">The Role of Youth in Global Diplomacy</h3>
+          <p class="video-desc">A lecture delivered to the students of LUMSA University regarding future leadership.</p>
+        </div>
+      </a>
+
+      <!-- Video 3 -->
+      <a href="#" class="video-item">
+        <div class="video-thumbnail">
+          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Video 3">
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-content">
+          <div class="video-meta">
+            <span>December 10, 2025</span>
+            <span>15:10</span>
+          </div>
+          <h3 class="video-title">Documentary: 40 Years of Foreign Service</h3>
+          <p class="video-desc">A retrospective look at a career spanning multiple continents and historical milestones.</p>
+        </div>
+      </a>
+
+      <!-- Video 4 -->
+      <a href="#" class="video-item">
+        <div class="video-thumbnail">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80" alt="Video 4">
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-content">
+          <div class="video-meta">
+            <span>November 20, 2025</span>
+            <span>05:30</span>
+          </div>
+          <h3 class="video-title">Short: Promoting Italian Culture Abroad</h3>
+          <p class="video-desc">Insights into how soft power and artistic heritage influence international policy.</p>
+        </div>
+      </a>
+
+      <!-- Video 5 -->
+      <a href="#" class="video-item">
+        <div class="video-thumbnail">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="Video 5">
+          <div class="play-overlay"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-content">
+          <div class="video-meta">
+            <span>October 05, 2025</span>
+            <span>22:00</span>
+          </div>
+          <h3 class="video-title">Seminar: Building Sustainable Partnerships in Africa</h3>
+          <p class="video-desc">A detailed seminar on economic development and mutual growth strategies.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+          
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+          <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+          <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

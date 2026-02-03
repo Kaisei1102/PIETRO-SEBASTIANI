@@ -1,0 +1,508 @@
+@charset "UTF-8";
+
+/* --------------------------------
+ * base
+ * -------------------------------- */
+html {
+  font-size: 62.5%;
+}
+body {
+  color: #333;
+  font-size: 1.2rem;
+  font-family: "Hiragino Kaku Gothic ProN",  Meiryo,  sans-serif;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+a:link, a:visited, a:hover, a:active {
+  color: #d03c56;
+  text-decoration: none;
+}
+
+
+:root {
+  --primary-color: #e67e22;
+  --text-color: #333;
+  --bg-color: #f4f7f6;
+  --card-bg: #ffffff;
+  --border-color: #e1e8e5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  line-height: 1.8;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- Header --- */
+.header {
+  background-color: var(--card-bg);
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.logo {
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  margin-bottom: 25px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.global-nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.nav-item {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: #777;
+}
+
+.nav-item a:hover {
+  color: var(--primary-color);
+}
+
+.nav-item.active a {
+  color: var(--primary-color);
+  position: relative;
+}
+
+.nav-item.active a::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-color);
+}
+
+/* --- Wrapper --- */
+.wrapper {
+  max-width: 1200px;
+  margin: 100px auto 0; /* 下のマージンを0に設定してフッターとの隙間を消す */
+  padding: 0 25px;
+
+}
+.wrapper {
+  max-width: 1200px;
+  margin: 10px auto 0; /* 下のマージンを0に設定してフッターとの隙間を消す */
+  padding: 0 25px;
+  margin-top: 150px;
+
+}
+
+/* --- Common Heading --- */
+.heading {
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  margin: 60px 0 30px;
+  padding-left: 15px;
+  border-left: 4px solid var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 100px;
+}
+
+/* --- Hot Topic (Feature) --- */
+.hot-topic {
+  display: flex;
+  background-color: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 50px;
+  transition: transform 0.3s ease;
+}
+
+.hot-topic:hover {
+  transform: translateY(-5px);
+}
+
+.hot-topic .image {
+  width: 55%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.hot-topic .content {
+  width: 45%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hot-topic .title {
+  font-size: 26px;
+  margin-bottom: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.hot-topic .desc {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.hot-topic .date {
+  font-size: 13px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+/* --- News List --- */
+.scroll-list {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+  overflow: hidden;
+  
+  margin-bottom: 150px;
+
+}
+
+.scroll-item a {
+  display: flex;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scroll-item:last-child a {
+  border-bottom: none;
+}
+
+.scroll-item a:hover {
+  background-color: #fff9f4;
+  opacity: 1;
+}
+
+.scroll-item .date {
+  font-size: 13px;
+  color: #999;
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.scroll-item .category {
+  font-size: 10px;
+  padding: 3px 10px;
+  background-color: #f0f0f0;
+  margin-right: 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.scroll-item .category.news {
+  background-color: var(--text-color);
+  color: #fff;
+}
+
+.scroll-item .title {
+  font-size: 15px;
+  color: var(--text-color);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Articles Grid (4 Boxes per row) --- */
+/* .clearfix 内部の div に grid を適用 */
+.main > div.clearfix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  clear: both;
+  margin-top: 150px;
+  
+}
+
+.article-box {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  
+}
+
+.article-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  opacity: 1;
+}
+
+.article-box .image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 15px;
+  order: 3; /* 画像を一番下に配置 */
+}
+
+.article-box .title {
+  font-size: 15px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.4;
+  order: 1;
+}
+
+.article-box .desc {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 15px;
+  height: 3.6em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  order: 2;
+}
+
+.article-box .date {
+  font-size: 11px;
+  color: #bbb;
+  margin-bottom: 10px;
+  order: 0; /* 日付を一番上に配置 */
+}
+
+/* --- Footer --- */
+/* --- Footer Styles --- */
+.footer {
+  width: 100vw; /* ビューポート幅いっぱいに指定 */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: #333;
+  color: #fff;
+  padding: 80px 0; /* 上下パディング */
+  text-align: center;
+  margin-top: 200px;
+  margin-bottom: 0; /* 底の隙間を確実に防ぐ */
+}
+
+/* フッター内コンテンツの幅制限 */
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+.footer-logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  margin-bottom: 30px;
+  display: block;
+  color: #fff;
+}
+
+.footer-nav {
+  margin-bottom: 40px;
+}
+
+.footer-nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  font-size: 13px;
+  color: #999;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-nav a:hover {
+  color: var(--primary-color);
+}
+
+.copyright {
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 0.05em;
+}
+
+/* SNS Styles with Icons */
+.sns-nav {
+  margin-bottom: 40px;
+}
+
+.sns-nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.sns-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: #333;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #bbb;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Brand Hover Colors */
+.sns-nav a.facebook:hover {
+  background-color: var(--facebook-color);
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+.sns-nav a.instagram:hover {
+  background-color: var(--instagram-color);
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+.sns-nav a.linkedin:hover {
+  background-color: var(--linkedin-color);
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .main > div.clearfix {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .hot-topic {
+    flex-direction: column;
+  }
+  .hot-topic .image, .hot-topic .content {
+    width: 100%;
+  }
+  .hot-topic .image {
+    height: 250px;
+  }
+  .main > div.clearfix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 25px 15px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .global-nav ul {
+    gap: 12px;
+  }
+  .main > div.clearfix {
+    grid-template-columns: 1fr;
+  }
+  .scroll-item a {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .scroll-item .title {
+    white-space: normal;
+  }
+}
+
+
+/* ARTICLE.HTML*/
+
+
+
+/* --------------------------------
+ * challenge
+ *
+ * 288行目からの.ranking .order, .ranking .order::beforeの
+ * スタイルをコメントアウトしてから適用してください。
+ * -------------------------------- */
+/*
+.ranking .ranking-item {
+  position: relative;
+}
+.ranking .image {
+  margin-right: 20px;
+}
+.ranking .order {
+  position: absolute;
+  top: -9px;
+  left: 44px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #aaa;
+  text-align: center;
+  font-weight: bold;
+  line-height: 18px;
+}
+.ranking .order::before {
+  content: counter(ranking);
+  counter-increment: ranking;
+  font-size: 1.0rem;
+}
+.ranking .ranking-item:nth-of-type(1) .order,
+.ranking .ranking-item:nth-of-type(2) .order,
+.ranking .ranking-item:nth-of-type(3) .order {
+  line-height: 20px;
+}
+.ranking .text {
+  width: 200px;
+}
+*/

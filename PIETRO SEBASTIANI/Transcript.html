@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speech Transcript | PIETRO SEBASTIANI</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome (アイコン表示に必須) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #e67e22;
+      --text-color: #333;
+      --bg-color: #fff;
+      --meta-color: #888;
+      --border-color: #eee;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", "serif", "Hiragino Mincho ProN", "serif";
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .logo { font-size: 28px; letter-spacing: 0.3em; margin-bottom: 25px; font-family: sans-serif; }
+    .global-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; font-family: sans-serif; flex-wrap: wrap; }
+    .nav-item { font-size: 13px; font-weight: bold; color: #777; }
+    .nav-item.active a { color: var(--primary-color); }
+
+    /* Speech Detail Layout */
+    .speech-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .speech-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .speech-category {
+      display: inline-block;
+      color: var(--primary-color);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      margin-bottom: 15px;
+      font-family: sans-serif;
+    }
+
+    .speech-title {
+      font-size: 36px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 30px;
+    }
+
+    .speech-meta-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      color: var(--meta-color);
+      font-size: 15px;
+      font-family: sans-serif;
+    }
+
+    .speech-meta-info span i {
+      margin-right: 8px;
+      color: var(--primary-color);
+    }
+
+    /* Transcript Body */
+    .transcript-body {
+      font-size: 19px;
+      color: #333;
+      text-align: justify;
+    }
+
+    .transcript-body p {
+      margin-bottom: 35px;
+    }
+
+    .transcript-body h2 {
+      font-family: sans-serif;
+      font-size: 24px;
+      margin: 60px 0 30px;
+      color: #000;
+    }
+
+    .opening-quote {
+      font-size: 24px;
+      font-style: italic;
+      color: #555;
+      margin: 40px 0;
+      padding: 0 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .opening-quote::before, .opening-quote::after {
+      content: '"';
+      font-size: 60px;
+      color: #eee;
+      position: absolute;
+      font-family: serif;
+    }
+
+    .opening-quote::before { top: -20px; left: 0; }
+    .opening-quote::after { bottom: -60px; right: 0; }
+
+    /* Action Bar */
+    .action-bar {
+      margin-top: 80px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: sans-serif;
+    }
+
+    .back-to-list {
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      color: #666;
+    }
+
+    .back-to-list i { margin-right: 8px; }
+    .back-to-list:hover { color: var(--primary-color); }
+
+    .print-button {
+      background: #f5f5f5;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .print-button:hover { background: #eee; }
+
+    /* Footer */
+    .footer {
+      background: #222;
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+      margin-top: 100px;
+      font-family: sans-serif;
+    }
+    .footer-logo { display: block; font-size: 20px; margin-bottom: 20px; letter-spacing: 0.2em; }
+    .footer-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-bottom: 30px; }
+    .footer-nav a { font-size: 12px; color: #888; }
+    .sns-nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; margin-bottom: 30px; }
+    .sns-nav a { font-size: 20px; color: #fff; width: 40px; height: 40px; background: #333; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .copyright { font-size: 11px; color: #555; }
+
+    @media (max-width: 768px) {
+      .speech-title { font-size: 28px; }
+      .speech-meta-info { flex-direction: column; gap: 10px; }
+      .transcript-body { font-size: 17px; }
+    }
+    
+    @media print {
+      .header, .footer, .action-bar, .sns-nav { display: none; }
+      .speech-container { padding: 0; margin: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">
+      <a href="./">PIETRO SEBASTIANI</a>
+    </h1>
+    <nav class="global-nav">
+      <ul>
+        <li class="nav-item active"><a href="ARTICLES.html">ARTICLES</a></li>
+        <li class="nav-item"><a href="BOOKS.html">BOOKS</a></li>
+        <li class="nav-item"><a href="PHOTOS.html">PHOTOS</a></li>
+        <li class="nav-item"><a href="PODCAST.html">PODCAST</a></li>
+        <li class="nav-item"><a href="VIDEOS.html">VIDEOS</a></li>
+        <li class="nav-item"><a href="SPEECHEES.html">SPEECHEES</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="speech-container">
+    <header class="speech-header">
+      <span class="speech-category">KEYNOTE ADDRESS</span>
+      <h2 class="speech-title">Opening Keynote: LUMSA Africa Center Inauguration</h2>
+      <div class="speech-meta-info">
+        <span><i class="far fa-calendar-alt"></i> February 2, 2026</span>
+        <span><i class="fas fa-map-marker-alt"></i> Rome, Italy</span>
+      </div>
+    </header>
+
+    <div class="transcript-body">
+      <div class="opening-quote">
+        Our mission is to build bridges of knowledge and cooperation that span the Mediterranean.
+      </div>
+
+      <p>
+        Distinguished guests, colleagues, and friends. It is a profound honor to stand before you today at the inauguration of the LUMSA Africa Center. This moment marks not just the opening of a building, but the realization of a vision that we have nurtured for many years.
+      </p>
+
+      <p>
+        The Mediterranean has never been a barrier; it has always been a crossroads. From the ancient mariners to the modern digital exchange, this sea has facilitated the movement of ideas, cultures, and aspirations. Today, we face a global reality where no nation can thrive in isolation.
+      </p>
+
+      <h2>A Partnership of Equals</h2>
+      <p>
+        The LUMSA Africa Center is founded on the principle of mutual respect and a partnership of equals. We are not here to impose solutions, but to co-create them. Africa’s demographic vitality and innovative spirit are essential to the future of the European continent and the world at large.
+      </p>
+
+      <p>
+        We will focus our efforts on three primary pillars: sustainable development, ethical governance, and cultural preservation. By combining the academic excellence of LUMSA with the local insights and brilliance of our African partners, we can address the complex challenges of our time.
+      </p>
+
+      <p>
+        In closing, let us remember that diplomacy is most effective when it is rooted in people-to-people connections. This center will be a home for students, researchers, and leaders who believe that through dialogue, we can build a more peaceful and prosperous global community.
+      </p>
+      
+      <p>Thank you.</p>
+    </div>
+
+    <div class="action-bar">
+      <a href="SPEECHEES.html" class="back-to-list"><i class="fas fa-arrow-left"></i> BACK TO SPEECHES</a>
+      <button class="print-button" onclick="window.print()"><i class="fas fa-print"></i> PRINT TRANSCRIPT</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">PIETRO SEBASTIANI</span>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="index.html">ABOUT</a></li>
+          <li><a href="CONTACT.html">CONTACT</a></li>
+          <li><a href="PRIVACY POLICY.html">PRIVACY POLICY</a></li>
+          
+        </ul>
+      </nav>
+
+      <nav class="sns-nav">
+        <ul>
+            <li><a href="https://www.facebook.com/share/19xuswJ99A/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/pietro-sebastiani-13291321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://www.instagram.com/amb_sebastiani?igsh=M25jN3BsM3F6N252" target="_blank" rel="noopener noreferrer" class="instagram"><i class="fab fa-instagram"></i></a></li>
+      </nav>
+      <p class="copyright">&copy; 2015 PIETRO SEBASTIANI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
